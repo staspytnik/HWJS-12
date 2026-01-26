@@ -17,6 +17,9 @@ for (const key of keys) {
   console.log(`${key}: ${user[key]}`);
 }
 
+//? Деструктуризація
+const { name, hobby, premium } = user;
+
 //! 2 Напиши функцію countProps(obj), яка рахує кількість властивостей в об'єкті. Функція повертає число — кількість властивостей.
 function countProps(obj) {
   return Object.keys(obj).length;
@@ -44,7 +47,15 @@ function findBestEmployee(employees) {
       bestEmployee = key;
     }
   }
+
   return bestEmployee;
+}
+//? Деструктуризація
+
+function countTotalSalary(employees) {
+  const { david, denis, jhonny, giorno } = employees;
+
+  return david + denis + jhonny + giorno;
 }
 
 console.log(findBestEmployee(employees));
@@ -66,9 +77,17 @@ console.log(countTotalSalary(employees));
 const getAllPropValues = function (arr, prop) {
   const result = [];
 
+  // for (const obj of arr) {
+  // if (prop in obj) {
+  //   result.push(obj[prop]);
+  // }
+  // }
+  //? Деструктуризація
   for (const obj of arr) {
-    if (prop in obj) {
-      result.push(obj[prop]);
+    const { [prop]: value } = obj;
+
+    if (value !== undefined) {
+      result.push(value);
     }
   }
   return result;
@@ -90,7 +109,11 @@ const calculateTotalPrice = function (allProdcuts, productName) {
 
   for (const product of allProdcuts) {
     if (product.name === productName) {
-      total += product.price * product.quantity;
+      //? Деструктуризація
+      const { name, price, quantity } = product;
+      if (name === productName) {
+        total += price * quantity;
+      }
     }
   }
   return total;
